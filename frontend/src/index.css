@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap");
 @import "@fontsource/ibm-plex-sans/400.css";
@@ -8,14 +6,51 @@
 @import "@fontsource/ibm-plex-sans/600.css";
 @import "@fontsource/ibm-plex-sans/700.css";
 
+/* Tailwind v4 theme tokens */
+@theme {
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(222 47% 11%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(222 47% 11%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(222 47% 11%);
+  --color-primary: hsl(224 100% 33%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 14% 96%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 9% 46%);
+  --color-accent: hsl(220 14% 96%);
+  --color-accent-foreground: hsl(222 47% 11%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(224 100% 33%);
+  --radius: 0px;
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Cabinet Grotesk", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Tailwind v4: keep legacy `border-border` utility working for shadcn components */
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-border);
+  }
+}
+
 :root {
   --color-bg: #f9fafb;
   --color-surface: #ffffff;
-  --color-primary: #002fa7;
-  --color-primary-hover: #00227a;
+  --color-app-primary: #002fa7;
+  --color-app-primary-hover: #00227a;
   --color-text: #111827;
-  --color-muted: #6b7280;
-  --color-border: #e5e7eb;
+  --color-muted-text: #6b7280;
+  --color-app-border: #e5e7eb;
 }
 
 html,
@@ -26,25 +61,33 @@ body,
 
 body {
   margin: 0;
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
 .font-display {
-  font-family: "Cabinet Grotesk", "IBM Plex Sans", sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .font-mono-label {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 
 code {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 
 ::selection {
@@ -52,48 +95,6 @@ code {
   color: white;
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 224 100% 33%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 220 14% 96%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 100% 33%;
-    --radius: 0px;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: "Cabinet Grotesk", "IBM Plex Sans", sans-serif;
-    letter-spacing: -0.02em;
-  }
-}
-
-/* Hide ugly scrollbar but keep functional */
 .kanban-scroll::-webkit-scrollbar {
   height: 8px;
 }
@@ -104,7 +105,6 @@ code {
   background: transparent;
 }
 
-/* Kanban drop animations */
 .kanban-card-drag {
   opacity: 0.4;
 }
@@ -113,10 +113,4 @@ code {
   outline: 2px solid #002fa7;
   outline-offset: -2px;
   background: #eef2ff !important;
-}
-
-/* Disable shadcn radius on common elements while preserving structure */
-.swiss-flat,
-.swiss-flat * {
-  border-radius: 0 !important;
 }

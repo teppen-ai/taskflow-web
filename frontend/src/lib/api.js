@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = import.meta.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
 
 const api = axios.create({
@@ -8,7 +8,7 @@ const api = axios.create({
   withCredentials: true,
 });
 
-// Attach bearer token from localStorage as well (cookie + header dual)
+// Attach bearer token from localStorage as a fallback (cookie + header dual)
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("taskflow_token");
   if (token) {
