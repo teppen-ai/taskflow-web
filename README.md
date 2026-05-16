@@ -23,7 +23,7 @@ Built with **React 19 + Vite + Tailwind v4 + shadcn/ui** on the frontend and **F
 
 | Layer | Tech |
 | --- | --- |
-| Frontend | React 19, Vite 8, Tailwind CSS v4, shadcn/ui, lucide-react, sonner, axios, react-router 7 |
+| Frontend | React 19, Vite 8, Tailwind CSS v4, shadcn/ui, lucide-react, sonner, axios, react-router 7 (npm) |
 | Backend | FastAPI, Motor (async MongoDB), PyJWT, bcrypt, Pydantic v2 |
 | Database | MongoDB |
 
@@ -62,20 +62,19 @@ app/
 You'll need the following installed locally:
 
 - **Node.js** ≥ 18.18 (recommend 20+)
-- **Yarn** classic (`npm install -g yarn`) — do **not** use npm here
+- **npm** ≥ 9 (ships with Node.js)
 - **Python** ≥ 3.10
 - **MongoDB** ≥ 6.0 running locally (default port `27017`), or a connection string to a hosted instance
 
 > macOS quick install:
 > ```bash
-> brew install node yarn python@3.11 mongodb-community
+> brew install node python@3.11 mongodb-community
 > brew services start mongodb-community
 > ```
 
 > Ubuntu / Debian:
 > ```bash
-> sudo apt install -y nodejs python3 python3-venv mongodb
-> sudo npm install -g yarn
+> sudo apt install -y nodejs npm python3 python3-venv mongodb
 > sudo systemctl start mongodb
 > ```
 
@@ -140,7 +139,7 @@ In a **new terminal**:
 
 ```bash
 cd frontend
-yarn install
+npm install
 ```
 
 ### Configure `frontend/.env`
@@ -154,7 +153,7 @@ REACT_APP_BACKEND_URL=http://localhost:8001
 ### Run the frontend
 
 ```bash
-yarn start
+npm start
 ```
 
 This boots **Vite** at **http://localhost:3000** with hot-reload.
@@ -167,8 +166,8 @@ Open your browser → log in with the seeded admin, or click "Create one" to sig
 
 ```bash
 cd frontend
-yarn build           # outputs static files to frontend/build
-yarn preview         # serves the built bundle on :3000 to verify
+npm run build       # outputs static files to frontend/build
+npm run preview     # serves the built bundle on :3000 to verify
 ```
 
 Serve `frontend/build` behind any static host (Nginx, Cloudflare Pages, Vercel, S3+CloudFront…) and run `uvicorn` (or gunicorn + uvicorn workers) behind a reverse proxy for the backend.
