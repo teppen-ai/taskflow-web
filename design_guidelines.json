@@ -1,0 +1,75 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "typography": {
+    "heading_font": "Cabinet Grotesk",
+    "body_font": "IBM Plex Sans",
+    "font_install_instructions": "Ensure @fontsource/cabinet-grotesk and @fontsource/ibm-plex-sans are installed and imported in index.js/ts. Fallback to sans-serif if unavailable.",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl tracking-tighter font-black leading-none text-gray-900",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-bold text-gray-900",
+      "h3": "text-xl sm:text-2xl tracking-tight font-semibold text-gray-900",
+      "h4": "text-lg font-medium text-gray-900",
+      "body": "text-sm text-gray-700 leading-relaxed",
+      "label": "text-xs font-mono uppercase tracking-[0.1em] text-gray-500"
+    }
+  },
+  "colors": {
+    "background": "#F9FAFB",
+    "surface": "#FFFFFF",
+    "primary": "#002FA7",
+    "primary_hover": "#00227A",
+    "text_main": "#111827",
+    "text_muted": "#6B7280",
+    "border": "#E5E7EB",
+    "status": {
+      "todo": "#F3F4F6",
+      "todo_text": "#4B5563",
+      "in_progress": "#FEF08A",
+      "in_progress_text": "#854D0E",
+      "done": "#A7F3D0",
+      "done_text": "#065F46",
+      "overdue": "#FECACA",
+      "overdue_text": "#991B1B"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "The 'Control Room' Grid - High density, strict hierarchy, optimal for scanning.",
+    "container_padding": "p-6",
+    "gap": "gap-6",
+    "radius": "rounded-none",
+    "shadows": "shadow-none",
+    "card_style": "bg-white border border-gray-200 rounded-none shadow-none p-6 relative transition-colors duration-200"
+  },
+  "components": {
+    "button_primary": "bg-[#002FA7] text-white hover:bg-[#00227A] px-4 py-2 font-medium transition-colors rounded-none",
+    "button_secondary": "bg-white text-gray-900 border border-gray-300 hover:bg-gray-50 px-4 py-2 font-medium transition-colors rounded-none",
+    "input": "border border-gray-300 rounded-none focus:ring-1 focus:ring-[#002FA7] focus:border-[#002FA7] bg-white text-sm w-full p-2",
+    "kanban_column": "flex flex-col gap-4 min-w-[300px] bg-gray-50 p-4 border border-gray-200",
+    "kanban_card": "bg-white border border-gray-200 p-4 cursor-grab active:cursor-grabbing hover:border-gray-400 transition-colors"
+  },
+  "design_rules": [
+    "Use 1px borders everywhere. Avoid soft shadows. The UI should look like a technical control room.",
+    "Do not use gradients. Solid colors only.",
+    "Data-heavy sections (like the list view) should be extremely dense and utilize the full width of the screen.",
+    "Every interactive element MUST have a hover state and a `data-testid` attribute.",
+    "Use Phosphor icons or Lucide icons for a technical, crisp look. Avoid bubbly or rounded icon sets.",
+    "Always explicitly set text color on hover. E.g. `hover:bg-[#002FA7] hover:text-white`.",
+    "Headings must not be centered unless absolutely necessary. Left-align text for strict grid alignment."
+  ],
+  "image_urls": {
+    "login_hero": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6ec8f769-97a5-4ab2-aaaf-376643180c6e/images/29ece73fdc559097fd15dc006f09fa1094f73e477d8aed2495911bd01b9e2041.png",
+      "description": "High-contrast Swiss poster background. Use this for the left/right hero panel on the Login and Signup pages."
+    },
+    "dashboard_texture": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6ec8f769-97a5-4ab2-aaaf-376643180c6e/images/87d5a6836c64af5ef4b93ef2f82ee34f2b69bed2b6fd69ce0ecd870876797f0b.png",
+      "description": "Abstract grid texture. Can be used lightly at low opacity (10-20%) behind the top stats header on the dashboard to add depth."
+    },
+    "team_meeting": {
+      "url": "https://images.unsplash.com/photo-1681949103006-70066fb25dfe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHx0ZWFtJTIwbWVldGluZyUyMG9mZmljZXxlbnwwfHx8fDE3Nzg5MjkxNDV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Team meeting image. Use this for a 'Welcome' empty state on the Projects page or in the sidebar."
+    }
+  },
+  "instructions_to_main_agent": "Implement a full stack project management SaaS dashboard. The UI must follow the 'Swiss & High-Contrast' aesthetic: no rounded corners (rounded-none), no soft shadows, strict grid layout, and dense typography. Use pure HTML/Tailwind for structural containers and heavily customize Shadcn UI components by stripping out their default radius and shadow styles. Ensure standard pages are built: Login, Signup, Global Dashboard, Project List, and Project Detail (containing Kanban Board and List views). Apply data-testid to all interactable elements."
+}
