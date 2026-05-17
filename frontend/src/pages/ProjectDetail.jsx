@@ -685,7 +685,8 @@ function MemberDialog({ project, members, isAdmin, onClose, onChanged }) {
                   </div>
                   <div className="flex items-center gap-2">
                     <Pill color={isProjAdmin ? "blue" : "gray"}>
-                      {isCreator ? "Owner" : isProjAdmin ? "Admin" : "Member"}
+                      {isCreator ? "Admin" : "Member"}
+                      {/* {isCreator ? "Owner" : isProjAdmin ? "Admin" : "Member"} */}
                     </Pill>
                     {isAdmin && !isCreator && (
                       <button
@@ -715,7 +716,7 @@ function MemberDialog({ project, members, isAdmin, onClose, onChanged }) {
                   className="sm:col-span-2 border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:border-[#002FA7]"
                   data-testid="add-member-email-input"
                 />
-                <select
+                {/* <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                   className="border border-gray-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-[#002FA7]"
@@ -723,17 +724,17 @@ function MemberDialog({ project, members, isAdmin, onClose, onChanged }) {
                 >
                   <option value="member">Member</option>
                   <option value="admin">Admin</option>
-                </select>
+                </select> */}
+                {error && <div className="text-red-700 bg-red-50 border border-red-200 px-3 py-2 text-sm" data-testid="add-member-error">{error}</div>}
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full sm:w-auto px-4 py-2.5 bg-[#002FA7] hover:bg-[#00227A] text-white text-sm font-medium transition-colors disabled:opacity-50"
+                  data-testid="add-member-submit-btn"
+                >
+                  {submitting ? "Adding…" : "Add member"}
+                </button>
               </div>
-              {error && <div className="text-red-700 bg-red-50 border border-red-200 px-3 py-2 text-sm" data-testid="add-member-error">{error}</div>}
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full sm:w-auto px-4 py-2.5 bg-[#002FA7] hover:bg-[#00227A] text-white text-sm font-medium transition-colors disabled:opacity-50"
-                data-testid="add-member-submit-btn"
-              >
-                {submitting ? "Adding…" : "Add member"}
-              </button>
             </form>
           )}
         </div>
