@@ -20,10 +20,10 @@ export default defineConfig({
     port: 3000,
     strictPort: true,
     allowedHosts: true,
-    hmr: {
+    hmr: mode === "development" ? {
       clientPort: 443,
       protocol: "wss",
-    },
+    } : false,
   },
   preview: {
     host: "0.0.0.0",
