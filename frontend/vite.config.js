@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     host: "0.0.0.0",
-    port: 3000,
+    port: parseInt(process.env.PORT) || 3000,
     strictPort: true,
     allowedHosts: true,
     hmr: mode === "development" ? {
@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => ({
   },
   preview: {
     host: "0.0.0.0",
-    port: 3000,
+    port: parseInt(process.env.PORT) || 3000,  // ← this is what Railway uses
     strictPort: true,
   },
   build: {
