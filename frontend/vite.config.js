@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Expose REACT_APP_* env vars to the client (in addition to VITE_*)
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   envPrefix: ["REACT_APP_", "VITE_"],
   resolve: {
@@ -34,4 +34,4 @@ export default defineConfig({
     outDir: "build",
     sourcemap: false,
   },
-});
+}));
